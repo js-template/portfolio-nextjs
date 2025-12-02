@@ -10,8 +10,6 @@ import {
   ListItemIcon,
   ListItemText,
   Divider,
-  Switch,
-  FormControlLabel,
   Paper,
   Chip,
 } from "@mui/material";
@@ -23,15 +21,10 @@ import {
   GitHub,
   Twitter,
   Instagram,
-  LightMode,
-  DarkMode,
   Download,
 } from "@mui/icons-material";
-import { useThemeMode } from "../contexts/ThemeContext";
 
 const LeftSidebar: React.FC = () => {
-  const { mode, toggleColorMode } = useThemeMode();
-
   const contactInfo = [
     {
       icon: Email,
@@ -75,7 +68,7 @@ const LeftSidebar: React.FC = () => {
         borderRight: 1,
         borderColor: "divider",
         backgroundColor: "background.paper",
-        overflowY: "auto",
+        overflow: "hidden",
       }}
     >
       {/* Profile Section */}
@@ -106,6 +99,28 @@ const LeftSidebar: React.FC = () => {
           size="small"
           sx={{ mb: 2 }}
         />
+
+        {/* Social Links */}
+        <Box sx={{ display: "flex", gap: 1, justifyContent: "center", mb: 2 }}>
+          {socialLinks.map((social, index) => (
+            <IconButton
+              key={index}
+              component="a"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="small"
+              sx={{
+                color: social.color,
+                "&:hover": {
+                  backgroundColor: `${social.color}20`,
+                },
+              }}
+            >
+              <social.icon fontSize="small" />
+            </IconButton>
+          ))}
+        </Box>
       </Box>
 
       <Divider sx={{ mb: 2 }} />
@@ -147,35 +162,6 @@ const LeftSidebar: React.FC = () => {
 
       <Divider sx={{ mb: 2 }} />
 
-      {/* Social Links */}
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h6" gutterBottom>
-          Social
-        </Typography>
-        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-          {socialLinks.map((social, index) => (
-            <IconButton
-              key={index}
-              component="a"
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="small"
-              sx={{
-                color: social.color,
-                "&:hover": {
-                  backgroundColor: `${social.color}20`,
-                },
-              }}
-            >
-              <social.icon fontSize="small" />
-            </IconButton>
-          ))}
-        </Box>
-      </Box>
-
-      <Divider sx={{ mb: 2 }} />
-
       {/* Skills */}
       <Box sx={{ mb: 3 }}>
         <Typography variant="h6" gutterBottom>
@@ -197,7 +183,7 @@ const LeftSidebar: React.FC = () => {
       <Divider sx={{ mb: 2 }} />
 
       {/* Download CV Button */}
-      <Box sx={{ mb: 3 }}>
+      <Box sx={{ mt: "auto" }}>
         <IconButton
           component="a"
           href="/cv.pdf"
@@ -218,26 +204,6 @@ const LeftSidebar: React.FC = () => {
             Download CV
           </Typography>
         </IconButton>
-      </Box>
-
-      {/* Theme Toggle */}
-      <Box sx={{ mt: "auto" }}>
-        <Divider sx={{ mb: 2 }} />
-        <FormControlLabel
-          control={
-            <Switch
-              checked={mode === "dark"}
-              onChange={toggleColorMode}
-              icon={<LightMode />}
-              checkedIcon={<DarkMode />}
-            />
-          }
-          label={
-            <Typography variant="body2">
-              {mode === "dark" ? "Dark" : "Light"} Mode
-            </Typography>
-          }
-        />
       </Box>
     </Paper>
   );

@@ -10,27 +10,67 @@ import {
   Typography,
   Divider,
   LinearProgress,
+  IconButton,
+  Tooltip,
 } from "@mui/material";
+import {
+  Home,
+  Work,
+  School,
+  BusinessCenter,
+  FolderOpen,
+  Reviews,
+  Article,
+  ContactMail,
+  ChevronLeft,
+  ChevronRight,
+  LightMode,
+  DarkMode,
+} from "@mui/icons-material";
+import { useThemeMode } from "../contexts/ThemeContext";
 
 interface NavigationItem {
   id: string;
   label: string;
   href: string;
+  icon: React.ElementType;
 }
 
 const RightSidebar: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
+  const { mode, toggleColorMode } = useThemeMode();
 
   const navigationItems: NavigationItem[] = [
-    { id: "hero", label: "Home", href: "#hero" },
-    { id: "services", label: "My Services", href: "#services" },
-    { id: "education", label: "Education", href: "#education" },
-    { id: "experience", label: "Experience", href: "#experience" },
-    { id: "portfolio", label: "Portfolio", href: "#portfolio" },
-    { id: "testimonials", label: "Testimonials", href: "#testimonials" },
-    { id: "blog", label: "Latest Blog", href: "#blog" },
-    { id: "contact", label: "Get In Touch", href: "#contact" },
+    { id: "hero", label: "Home", href: "#hero", icon: Home },
+    { id: "services", label: "My Services", href: "#services", icon: Work },
+    { id: "education", label: "Education", href: "#education", icon: School },
+    {
+      id: "experience",
+      label: "Experience",
+      href: "#experience",
+      icon: BusinessCenter,
+    },
+    {
+      id: "portfolio",
+      label: "Portfolio",
+      href: "#portfolio",
+      icon: FolderOpen,
+    },
+    {
+      id: "testimonials",
+      label: "Testimonials",
+      href: "#testimonials",
+      icon: Reviews,
+    },
+    { id: "blog", label: "Latest Blog", href: "#blog", icon: Article },
+    {
+      id: "contact",
+      label: "Get In Touch",
+      href: "#contact",
+      icon: ContactMail,
+    },
   ];
 
   // Handle scroll progress and active section detection
@@ -75,45 +115,100 @@ const RightSidebar: React.FC = () => {
     <Paper
       elevation={0}
       sx={{
-        width: 240,
+        width: isCollapsed ? 70 : 240,
         height: "100vh",
         position: "fixed",
         right: 0,
         top: 0,
-        p: 2,
+        p: isCollapsed ? 1 : 2,
         display: "flex",
         flexDirection: "column",
         borderLeft: 1,
         borderColor: "divider",
         backgroundColor: "background.paper",
-        overflowY: "auto",
+        overflow: "hidden",
+        transition: "width 0.3s ease-in-out",
       }}
     >
-      {/* Header */}
-      <Box sx={{ mb: 2, pt: 2 }}>
-        <Typography
-          variant="overline"
-          sx={{ fontWeight: 600, color: "text.secondary" }}
-        >
-          On this page
-        </Typography>
+      {/* Header with Dark Mode Toggle and Collapse Button */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: isCollapsed ? "center" : "space-between",
+          mb: 2,
+          pt: 1,
+          flexDirection: isCollapsed ? "column" : "row",
+          gap: isCollapsed ? 1 : 0,
+        }}
+      >
+        {/* Dark Mode Toggle */}
+        <Tooltip title={mode === "dark" ? "Light Mode" : "Dark Mode"}>
+          <IconButton
+            onClick={toggleColorMode}
+            size={isCollapsed ? "medium" : "small"}
+            sx={{
+              color: "text.secondary",
+              "&:hover": {
+                color: "primary.main",
+              },
+            }}
+          >
+            {mode === "dark" ? (
+              <LightMode fontSize={isCollapsed ? "medium" : "small"} />
+            ) : (
+              <DarkMode fontSize={isCollapsed ? "medium" : "small"} />
+            )}
+          </IconButton>
+        </Tooltip>
+
+        {!isCollapsed && (
+          <Typography
+            variant="overline"
+            sx={{ fontWeight: 600, color: "text.secondary" }}
+          >
+            Navigation
+          </Typography>
+        )}
+
+        {/* Collapse Toggle */}
+        <Tooltip title={isCollapsed ? "Expand" : "Collapse"}>
+          <IconButton
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            size={isCollapsed ? "medium" : "small"}
+            sx={{
+              color: "text.secondary",
+              "&:hover": {
+                color: "primary.main",
+              },
+            }}
+          >
+            {isCollapsed ? (
+              <ChevronLeft fontSize={isCollapsed ? "medium" : "small"} />
+            ) : (
+              <ChevronRight fontSize={isCollapsed ? "medium" : "small"} />
+            )}
+          </IconButton>
+        </Tooltip>
       </Box>
 
       {/* Scroll Progress */}
-      <Box sx={{ mb: 2 }}>
-        <LinearProgress
-          variant="determinate"
-          value={scrollProgress}
-          sx={{
-            height: 2,
-            borderRadius: 1,
-            backgroundColor: "divider",
-            "& .MuiLinearProgress-bar": {
-              backgroundColor: "primary.main",
-            },
-          }}
-        />
-      </Box>
+      {!isCollapsed && (
+        <Box sx={{ mb: 2 }}>
+          <LinearProgress
+            variant="determinate"
+            value={scrollProgress}
+            sx={{
+              height: 2,
+              borderRadius: 1,
+              backgroundColor: "divider",
+              "& .MuiLinearProgress-bar": {
+                backgroundColor: "primary.main",
+              },
+            }}
+          />
+        </Box>
+      )}
 
       <Divider sx={{ mb: 2 }} />
 
@@ -121,74 +216,50 @@ const RightSidebar: React.FC = () => {
       <List sx={{ flex: 1 }}>
         {navigationItems.map((item) => (
           <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
-            <ListItemButton
-              onClick={() => handleNavClick(item.href)}
-              selected={activeSection === item.id}
-              sx={{
-                borderRadius: 1,
-                py: 1,
-                px: 2,
-                "&.Mui-selected": {
-                  backgroundColor: "primary.main",
-                  color: "white",
-                  "&:hover": {
-                    backgroundColor: "primary.dark",
+            <Tooltip title={isCollapsed ? item.label : ""} placement="left">
+              <ListItemButton
+                onClick={() => handleNavClick(item.href)}
+                selected={activeSection === item.id}
+                sx={{
+                  borderRadius: 1,
+                  py: isCollapsed ? 1.5 : 1,
+                  px: isCollapsed ? 1 : 2,
+                  minHeight: isCollapsed ? 48 : 40,
+                  justifyContent: isCollapsed ? "center" : "flex-start",
+                  "&.Mui-selected": {
+                    backgroundColor: "primary.main",
+                    color: "white",
+                    "&:hover": {
+                      backgroundColor: "primary.dark",
+                    },
                   },
-                },
-                "&:hover": {
-                  backgroundColor: "action.hover",
-                },
-              }}
-            >
-              <ListItemText
-                primary={item.label}
-                primaryTypographyProps={{
-                  variant: "body2",
-                  fontWeight: activeSection === item.id ? 600 : 400,
+                  "&:hover": {
+                    backgroundColor: "action.hover",
+                  },
                 }}
-              />
-            </ListItemButton>
+              >
+                <item.icon
+                  fontSize={isCollapsed ? "large" : "small"}
+                  sx={{
+                    mr: isCollapsed ? 0 : 1,
+                    color:
+                      activeSection === item.id ? "inherit" : "text.secondary",
+                  }}
+                />
+                {!isCollapsed && (
+                  <ListItemText
+                    primary={item.label}
+                    primaryTypographyProps={{
+                      variant: "body2",
+                      fontWeight: activeSection === item.id ? 600 : 400,
+                    }}
+                  />
+                )}
+              </ListItemButton>
+            </Tooltip>
           </ListItem>
         ))}
       </List>
-
-      <Divider sx={{ my: 2 }} />
-
-      {/* Quick Stats */}
-      <Box sx={{ mt: "auto" }}>
-        <Typography
-          variant="overline"
-          sx={{ fontWeight: 600, color: "text.secondary" }}
-        >
-          Quick Stats
-        </Typography>
-        <Box sx={{ mt: 1 }}>
-          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-            <Typography variant="body2" color="text.secondary">
-              Projects
-            </Typography>
-            <Typography variant="body2" fontWeight="medium">
-              50+
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-            <Typography variant="body2" color="text.secondary">
-              Experience
-            </Typography>
-            <Typography variant="body2" fontWeight="medium">
-              5+ Years
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-            <Typography variant="body2" color="text.secondary">
-              Clients
-            </Typography>
-            <Typography variant="body2" fontWeight="medium">
-              100+
-            </Typography>
-          </Box>
-        </Box>
-      </Box>
     </Paper>
   );
 };

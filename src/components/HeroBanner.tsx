@@ -28,11 +28,12 @@ const HeroBanner: React.FC = () => {
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
-        backgroundColor: "background.default",
+        backgroundColor: "background.paper",
         position: "relative",
         overflow: "hidden",
       }}
     >
+      {" "}
       <Container maxWidth="lg" sx={{ py: 8 }}>
         <Box
           sx={{

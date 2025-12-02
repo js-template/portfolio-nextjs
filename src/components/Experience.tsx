@@ -7,8 +7,15 @@ import {
   Card,
   CardContent,
   Chip,
+  Avatar,
+  Grid,
 } from "@mui/material";
-import { Work, CalendarToday, LocationOn, Business } from "@mui/icons-material";
+import {
+  Work,
+  CalendarToday,
+  LocationOn,
+  TrendingUp,
+} from "@mui/icons-material";
 
 interface ExperienceItem {
   company: string;
@@ -18,6 +25,7 @@ interface ExperienceItem {
   description: string;
   achievements: string[];
   technologies: string[];
+  companyLogo?: string;
 }
 
 const Experience: React.FC = () => {
@@ -45,7 +53,7 @@ const Experience: React.FC = () => {
     },
     {
       company: "Dribbble",
-      position: "Lead Web Designer",
+      position: "Senior Web Designer",
       period: "2018 - 2020",
       location: "San Francisco, CA",
       description:
@@ -60,7 +68,7 @@ const Experience: React.FC = () => {
     },
     {
       company: "Dribbble",
-      position: "Lead Web Designer",
+      position: "Junior Web Designer",
       period: "2016 - 2018",
       location: "New York, NY",
       description:
@@ -113,152 +121,127 @@ const Experience: React.FC = () => {
           </Typography>
         </Box>
 
-        {/* Experience Timeline */}
-        <Box sx={{ position: "relative", maxWidth: "800px", mx: "auto" }}>
-          {/* Timeline Line */}
-          <Box
-            sx={{
-              position: "absolute",
-              left: { xs: "20px", md: "50%" },
-              top: 0,
-              bottom: 0,
-              width: 2,
-              backgroundColor: "primary.main",
-              transform: { md: "translateX(-50%)" },
-              zIndex: 1,
-            }}
-          />
-
+        {/* Experience Cards Grid */}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "repeat(2, 1fr)",
+              lg: "repeat(3, 1fr)",
+            },
+            gap: 4,
+            mb: 6,
+          }}
+        >
           {experienceData.map((item, index) => (
-            <Box
-              key={index}
-              sx={{
-                position: "relative",
-                mb: 4,
-                display: "flex",
-                flexDirection: {
-                  xs: "row",
-                  md: index % 2 === 0 ? "row" : "row-reverse",
-                },
-                alignItems: "center",
-              }}
-            >
-              {/* Timeline Dot */}
-              <Box
+            <Box key={index}>
+              <Card
                 sx={{
-                  position: "absolute",
-                  left: { xs: "12px", md: "50%" },
-                  transform: { md: "translateX(-50%)" },
-                  width: 16,
-                  height: 16,
-                  borderRadius: "50%",
-                  backgroundColor: "primary.main",
-                  border: 3,
-                  borderColor: "background.default",
-                  zIndex: 2,
-                }}
-              />
-
-              {/* Experience Card */}
-              <Box
-                sx={{
-                  flex: 1,
-                  ml: { xs: 6, md: index % 2 === 0 ? 0 : 4 },
-                  mr: { xs: 0, md: index % 2 === 0 ? 4 : 0 },
-                  maxWidth: { md: "calc(50% - 2rem)" },
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  position: "relative",
+                  transition: "all 0.3s ease-in-out",
+                  "&:hover": {
+                    transform: "translateY(-8px)",
+                    boxShadow: (theme) =>
+                      theme.palette.mode === "light"
+                        ? "0 12px 30px rgba(0,0,0,0.15)"
+                        : "0 12px 30px rgba(0,0,0,0.4)",
+                  },
                 }}
               >
-                <Card
+                {/* Company Header */}
+                <Box
                   sx={{
-                    transition: "all 0.3s ease-in-out",
-                    "&:hover": {
-                      transform: "translateY(-4px)",
-                      boxShadow: (theme) =>
-                        theme.palette.mode === "light"
-                          ? "0 8px 25px rgba(0,0,0,0.15)"
-                          : "0 8px 25px rgba(0,0,0,0.4)",
+                    background: "linear-gradient(135deg, #FF6B35, #F7931E)",
+                    p: 3,
+                    color: "white",
+                    position: "relative",
+                    overflow: "hidden",
+                    "&::before": {
+                      content: '""',
+                      position: "absolute",
+                      top: -50,
+                      right: -50,
+                      width: 100,
+                      height: 100,
+                      borderRadius: "50%",
+                      backgroundColor: "rgba(255,255,255,0.1)",
                     },
                   }}
                 >
-                  <CardContent sx={{ p: 3 }}>
-                    {/* Company Header */}
-                    <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-                      <Business sx={{ color: "primary.main", mr: 1 }} />
-                      <Typography
-                        variant="h6"
-                        fontWeight="bold"
-                        color="primary.main"
-                      >
+                  <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                    <Avatar
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        backgroundColor: "rgba(255,255,255,0.2)",
+                        mr: 2,
+                      }}
+                    >
+                      <Work sx={{ color: "white" }} />
+                    </Avatar>
+                    <Box>
+                      <Typography variant="h6" fontWeight="bold">
                         {item.company}
                       </Typography>
-                    </Box>
-
-                    {/* Position */}
-                    <Typography
-                      variant="h6"
-                      fontWeight="600"
-                      gutterBottom
-                      sx={{ mb: 1 }}
-                    >
-                      {item.position}
-                    </Typography>
-
-                    {/* Period and Location */}
-                    <Box
-                      sx={{ display: "flex", gap: 2, mb: 2, flexWrap: "wrap" }}
-                    >
-                      <Box sx={{ display: "flex", alignItems: "center" }}>
-                        <CalendarToday
-                          sx={{
-                            fontSize: 16,
-                            mr: 0.5,
-                            color: "text.secondary",
-                          }}
-                        />
-                        <Typography variant="body2" color="text.secondary">
-                          {item.period}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ display: "flex", alignItems: "center" }}>
-                        <LocationOn
-                          sx={{
-                            fontSize: 16,
-                            mr: 0.5,
-                            color: "text.secondary",
-                          }}
-                        />
-                        <Typography variant="body2" color="text.secondary">
-                          {item.location}
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    {/* Description */}
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ mb: 3, lineHeight: 1.6 }}
-                    >
-                      {item.description}
-                    </Typography>
-
-                    {/* Achievements */}
-                    <Box sx={{ mb: 3 }}>
-                      <Typography
-                        variant="subtitle2"
-                        fontWeight="bold"
-                        gutterBottom
-                      >
-                        Key Achievements:
+                      <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                        {item.position}
                       </Typography>
-                      {item.achievements.map(
-                        (achievement, achievementIndex) => (
+                    </Box>
+                  </Box>
+
+                  <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+                    <Box sx={{ display: "flex", alignItems: "center" }}>
+                      <CalendarToday sx={{ fontSize: 16, mr: 0.5 }} />
+                      <Typography variant="body2">{item.period}</Typography>
+                    </Box>
+                    <Box sx={{ display: "flex", alignItems: "center" }}>
+                      <LocationOn sx={{ fontSize: 16, mr: 0.5 }} />
+                      <Typography variant="body2">{item.location}</Typography>
+                    </Box>
+                  </Box>
+                </Box>
+
+                <CardContent
+                  sx={{
+                    p: 3,
+                    flexGrow: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  {/* Description */}
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ mb: 3, lineHeight: 1.6 }}
+                  >
+                    {item.description}
+                  </Typography>
+
+                  {/* Key Achievements */}
+                  <Box sx={{ mb: 3 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                      <TrendingUp
+                        sx={{ color: "primary.main", mr: 1, fontSize: 20 }}
+                      />
+                      <Typography variant="subtitle2" fontWeight="bold">
+                        Key Achievements
+                      </Typography>
+                    </Box>
+                    <Box sx={{ pl: 2 }}>
+                      {item.achievements
+                        .slice(0, 3)
+                        .map((achievement, achievementIndex) => (
                           <Box
                             key={achievementIndex}
                             sx={{
                               display: "flex",
                               alignItems: "flex-start",
-                              mb: 0.5,
+                              mb: 1,
                             }}
                           >
                             <Box
@@ -272,42 +255,68 @@ const Experience: React.FC = () => {
                                 flexShrink: 0,
                               }}
                             />
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                              sx={{ fontSize: "0.875rem" }}
+                            >
                               {achievement}
                             </Typography>
                           </Box>
-                        )
+                        ))}
+                      {item.achievements.length > 3 && (
+                        <Typography
+                          variant="caption"
+                          color="primary.main"
+                          sx={{ pl: 1 }}
+                        >
+                          +{item.achievements.length - 3} more achievements
+                        </Typography>
                       )}
                     </Box>
+                  </Box>
 
-                    {/* Technologies */}
-                    <Box>
-                      <Typography
-                        variant="subtitle2"
-                        fontWeight="bold"
-                        gutterBottom
-                      >
-                        Technologies:
-                      </Typography>
-                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                        {item.technologies.map((tech, techIndex) => (
-                          <Chip
-                            key={techIndex}
-                            label={tech}
-                            size="small"
-                            variant="outlined"
-                            sx={{
-                              borderColor: "primary.main",
-                              color: "primary.main",
-                              fontSize: "0.75rem",
-                            }}
-                          />
-                        ))}
-                      </Box>
+                  {/* Technologies */}
+                  <Box sx={{ mt: "auto" }}>
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight="bold"
+                      gutterBottom
+                    >
+                      Technologies:
+                    </Typography>
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                      {item.technologies.slice(0, 4).map((tech, techIndex) => (
+                        <Chip
+                          key={techIndex}
+                          label={tech}
+                          size="small"
+                          variant="outlined"
+                          sx={{
+                            borderColor: "primary.main",
+                            color: "primary.main",
+                            fontSize: "0.75rem",
+                            height: 24,
+                          }}
+                        />
+                      ))}
+                      {item.technologies.length > 4 && (
+                        <Chip
+                          label={`+${item.technologies.length - 4}`}
+                          size="small"
+                          variant="outlined"
+                          sx={{
+                            borderColor: "text.secondary",
+                            color: "text.secondary",
+                            fontSize: "0.75rem",
+                            height: 24,
+                          }}
+                        />
+                      )}
                     </Box>
-                  </CardContent>
-                </Card>
-              </Box>
+                  </Box>
+                </CardContent>
+              </Card>
             </Box>
           ))}
         </Box>
@@ -315,11 +324,10 @@ const Experience: React.FC = () => {
         {/* Call to Action */}
         <Box
           sx={{
-            mt: 6,
+            textAlign: "center",
             p: 4,
             backgroundColor: "background.paper",
             borderRadius: 3,
-            textAlign: "center",
             border: 1,
             borderColor: "divider",
           }}
